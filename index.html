@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart To-Do List</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= NAVBAR ================= -->
+
+        <header class="navbar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <h1>TaskFlow</h1>
+            </div>
+
+            <div class="profile-section">
+
+                <div class="profile-info">
+                    <span>Welcome back!</span>
+                    <strong>Stay Productive</strong>
+                </div>
+
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <main class="dashboard">
+
+            <!-- LEFT COLUMN -->
+
+            <section class="left-column">
+
+                <!-- Welcome Card -->
+
+                <div class="welcome-card">
+
+                    <div class="welcome-content">
+                        <span class="welcome-label">YOUR PRODUCTIVITY SPACE</span>
+
+                        <h2>Make today count.</h2>
+
+                        <p>
+                            Organize your thoughts, manage your tasks,
+                            and make progress every day.
+                        </p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- Date Card -->
+
+                <div class="date-card">
+
+                    <div class="date-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+                    <div>
+                        <span id="current-day"></span>
+                        <h3 id="current-date"></h3>
+                    </div>
+
+                </div>
+
+
+                <!-- Statistics -->
+
+                <section class="statistics-section">
+
+                    <div class="section-heading">
+                        <h2>Your Overview</h2>
+                        <span>Track your progress</span>
+                    </div>
+
+                    <div class="statistics-grid">
+
+                        <div class="stat-card total-card">
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-list"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Tasks</span>
+                                <h3 id="total-tasks">0</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card completed-card">
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <div>
+                                <span>Completed</span>
+                                <h3 id="completed-tasks">0</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card pending-card">
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+
+                            <div>
+                                <span>Pending</span>
+                                <h3 id="pending-tasks">0</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card progress-card">
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+
+                            <div>
+                                <span>Progress</span>
+                                <h3 id="progress-percentage">0%</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Progress Card -->
+
+                <div class="progress-container">
+
+                    <div class="progress-heading">
+                        <h3>Daily Progress</h3>
+                        <span id="progress-percentage-display">Keep going!</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+
+                    <p id="progress-message">
+                        Start completing tasks to see your progress.
+                    </p>
+
+                </div>
+
+
+                <!-- Quote Card -->
+
+                <div class="quote-card">
+
+                    <div class="quote-icon">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+
+                    <p id="motivational-quote">
+                        Great things are done by a series of small things brought together.
+                    </p>
+
+                    <span>— Vincent van Gogh</span>
+
+                </div>
+
+
+                <!-- Theme Toggle -->
+
+                <button id="theme-toggle" class="theme-toggle">
+
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+
+                    <span id="theme-text">Switch to Dark Mode</span>
+
+                </button>
+
+            </section>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <section class="right-column">
+
+                <!-- Task Header -->
+
+                <div class="tasks-header">
+
+                    <div>
+                        <span class="welcome-label">STAY ON TRACK</span>
+                        <h2>My Tasks</h2>
+                        <p>Manage your daily activities.</p>
+                    </div>
+
+                    <div class="tasks-header-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- Add Task Card -->
+
+                <div class="add-task-card">
+
+                    <div class="add-task-heading">
+
+                        <div>
+                            <h3>Add a New Task</h3>
+                            <p>What's on your mind today?</p>
+                        </div>
+
+                        <i class="fa-solid fa-pen-to-square"></i>
+
+                    </div>
+
+
+                    <!-- Add Task Form -->
+
+                    <form id="task-form" class="task-form">
+
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="Enter your task..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <!-- Deadline Input -->
+
+                        <div class="deadline-input-wrapper">
+
+                            <label for="task-deadline">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                Set Deadline
+                            </label>
+
+                            <input
+                                type="date"
+                                id="task-deadline"
+                                class="task-deadline-input"
+                                aria-label="Select task deadline"
+                            >
+
+                        </div>
+
+                        <button type="submit" id="add-task-btn">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add Task
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Filter Section -->
+
+                <div class="filter-section">
+
+                    <div class="filter-heading">
+                        <h3>Task List</h3>
+                        <span>Organize your work</span>
+                    </div>
+
+                    <div class="filter-buttons">
+
+                        <button
+                            class="filter-btn active"
+                            data-filter="all"
+                            type="button"
+                        >
+                            All Tasks
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-filter="pending"
+                            type="button"
+                        >
+                            Pending
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-filter="completed"
+                            type="button"
+                        >
+                            Completed
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Task List -->
+
+                <div id="task-list" class="task-list"></div>
+
+
+                <!-- Empty State -->
+
+                <div id="empty-state" class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <h3>No tasks yet!</h3>
+
+                    <p>
+                        Add your first task and make today productive.
+                    </p>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <footer class="dashboard-footer">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>Stay focused. Stay consistent. Keep growing.</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+
+    <div id="toast" class="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toast-message"></span>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
